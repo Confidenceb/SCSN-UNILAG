@@ -6,15 +6,11 @@ function Read-PlainPassword([Security.SecureString] $securePassword) {
     finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr) }
 }
 
-$statusOutput = & npx supabase status --output json 2>$null
-if ($LASTEXITCODE -ne 0 -or -not $statusOutput) {
-    throw "Local Supabase is not running. Run `npx supabase start` first."
-}
-$status = $statusOutput | ConvertFrom-Json
-$apiUrl = $status.API_URL
-$publishableKey = $status.PUBLISHABLE_KEY
-if (-not $apiUrl -or -not $publishableKey) {
-    throw "Could not retrieve the local API URL or publishable key."
+$apiUrl = "http://127.0.0.1:54321"
+$publishableKey = "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH"
+$dbContainer = docker ps --format '{{.Names}}' | Where-Object { $_ -like 'supabase_db_*' } | Select-Object -First 1
+if (-not $dbContainer) {
+    throw "The local Supabase database container is not running. Run `npx supabase start` first."
 }
 
 $email = (Read-Host "Department admin email").Trim()
