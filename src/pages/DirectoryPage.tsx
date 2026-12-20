@@ -278,18 +278,30 @@ export default function DirectoryPage({ kind }: { kind: Kind }) {
                 row.academic_level ??
                 row.material_type ??
                 "";
-              const executiveDetails = kind === "executives"
-                ? [
-                    row.level_text,
-                    row.birthday ? `Birthday: ${row.birthday}` : "",
-                    row.nickname ? `Known as ${row.nickname}` : "",
-                    row.hobbies?.length ? `Hobbies: ${row.hobbies.join(", ")}` : "",
-                  ].filter(Boolean).join(" · ")
-                : "";
-              const body = row.specialization ?? row.description ?? row.biography ?? executiveDetails;
-              const socials = kind === "executives" && row.socials
-                ? Object.entries(row.socials).filter(([, value]) => Boolean(value))
-                : [];
+              const executiveDetails =
+                kind === "executives"
+                  ? [
+                      row.level_text,
+                      row.birthday ? `Birthday: ${row.birthday}` : "",
+                      row.nickname ? `Known as ${row.nickname}` : "",
+                      row.hobbies?.length
+                        ? `Hobbies: ${row.hobbies.join(", ")}`
+                        : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")
+                  : "";
+              const body =
+                row.specialization ??
+                row.description ??
+                row.biography ??
+                executiveDetails;
+              const socials =
+                kind === "executives" && row.socials
+                  ? Object.entries(row.socials).filter(([, value]) =>
+                      Boolean(value),
+                    )
+                  : [];
               return (
                 <article className="directory-card" key={row.id}>
                   {row.image_url && (
@@ -308,7 +320,9 @@ export default function DirectoryPage({ kind }: { kind: Kind }) {
                     {socials.length > 0 && (
                       <div className="social-details">
                         {socials.map(([network, handle]) => (
-                          <span key={network}><strong>{network}</strong>: {handle}</span>
+                          <span key={network}>
+                            <strong>{network}</strong>: {handle}
+                          </span>
                         ))}
                       </div>
                     )}

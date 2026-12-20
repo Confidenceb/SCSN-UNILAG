@@ -121,7 +121,9 @@ export default function AdminContentPage() {
   const { kind = "lecturers" } = useParams();
   const config = configs[kind] ?? configs.lecturers;
   const [rows, setRows] = useState<Record<string, unknown>[]>([]);
-  const [draft, setDraft] = useState<Record<string, unknown>>({ status: "draft" });
+  const [draft, setDraft] = useState<Record<string, unknown>>({
+    status: "draft",
+  });
   const [editingId, setEditingId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -162,19 +164,34 @@ export default function AdminContentPage() {
 
     if (kind === "executives") {
       const hobbiesValue = payload.hobbies;
-      payload.hobbies = typeof hobbiesValue === "string"
-        ? hobbiesValue.split(",").map((item: string) => item.trim()).filter(Boolean)
-        : Array.isArray(hobbiesValue) ? hobbiesValue : [];
+      payload.hobbies =
+        typeof hobbiesValue === "string"
+          ? hobbiesValue
+              .split(",")
+              .map((item: string) => item.trim())
+              .filter(Boolean)
+          : Array.isArray(hobbiesValue)
+            ? hobbiesValue
+            : [];
 
-      const currentSocials = typeof payload.socials === "object" && payload.socials !== null
-        ? payload.socials as Record<string, unknown>
-        : {};
+      const currentSocials =
+        typeof payload.socials === "object" && payload.socials !== null
+          ? (payload.socials as Record<string, unknown>)
+          : {};
       payload.socials = {
         ...currentSocials,
-        ...(typeof payload.instagram === "string" && payload.instagram ? { instagram: payload.instagram } : {}),
-        ...(typeof payload.tiktok === "string" && payload.tiktok ? { tiktok: payload.tiktok } : {}),
-        ...(typeof payload.linkedin === "string" && payload.linkedin ? { linkedin: payload.linkedin } : {}),
-        ...(typeof payload.x_handle === "string" && payload.x_handle ? { x: payload.x_handle } : {}),
+        ...(typeof payload.instagram === "string" && payload.instagram
+          ? { instagram: payload.instagram }
+          : {}),
+        ...(typeof payload.tiktok === "string" && payload.tiktok
+          ? { tiktok: payload.tiktok }
+          : {}),
+        ...(typeof payload.linkedin === "string" && payload.linkedin
+          ? { linkedin: payload.linkedin }
+          : {}),
+        ...(typeof payload.x_handle === "string" && payload.x_handle
+          ? { x: payload.x_handle }
+          : {}),
       };
       delete payload.instagram;
       delete payload.tiktok;
@@ -194,13 +211,28 @@ export default function AdminContentPage() {
     }
 
     if (selectedFile) {
-      const folder = kind === "lecturers" ? "lecturers" : kind === "staff" ? "non-teaching-staff" : kind === "events" ? "events" : "gallery";
-      const field = kind === "lecturers" || kind === "staff" ? "photo_path" : kind === "events" ? "cover_image_path" : "storage_path";
+      const folder =
+        kind === "lecturers"
+          ? "lecturers"
+          : kind === "staff"
+            ? "non-teaching-staff"
+            : kind === "events"
+              ? "events"
+              : "gallery";
+      const field =
+        kind === "lecturers" || kind === "staff"
+          ? "photo_path"
+          : kind === "events"
+            ? "cover_image_path"
+            : "storage_path";
       const safeName = selectedFile.name.replace(/[^a-zA-Z0-9._-]/g, "-");
       const storagePath = `${folder}/${crypto.randomUUID()}-${safeName}`;
       const { error: uploadError } = await supabase.storage
         .from("public-media")
-        .upload(storagePath, selectedFile, { cacheControl: "3600", upsert: false });
+        .upload(storagePath, selectedFile, {
+          cacheControl: "3600",
+          upsert: false,
+        });
       if (uploadError) {
         setMessage(uploadError.message);
         setSaving(false);
@@ -210,7 +242,11 @@ export default function AdminContentPage() {
       payload[field] = storagePath;
       setSelectedFile(null);
     }
-    if (payload.status !== "draft" && payload.status !== "published" && payload.status !== "archived") {
+    if (
+      payload.status !== "draft" &&
+      payload.status !== "published" &&
+      payload.status !== "archived"
+    ) {
       payload.status = "draft";
     }
 
@@ -232,18 +268,23 @@ export default function AdminContentPage() {
 
   function edit(row: Record<string, unknown>) {
     setEditingId(String(row.id));
-    const socials = typeof row.socials === "object" && row.socials !== null
-      ? row.socials as Record<string, unknown>
-      : {};
+    const socials =
+      typeof row.socials === "object" && row.socials !== null
+        ? (row.socials as Record<string, unknown>)
+        : {};
     setDraft({
       ...row,
-      ...(kind === "executives" ? {
-        hobbies: Array.isArray(row.hobbies) ? row.hobbies.join(", ") : "",
-        instagram: typeof socials.instagram === "string" ? socials.instagram : "",
-        tiktok: typeof socials.tiktok === "string" ? socials.tiktok : "",
-        linkedin: typeof socials.linkedin === "string" ? socials.linkedin : "",
-        x_handle: typeof socials.x === "string" ? socials.x : "",
-      } : {}),
+      ...(kind === "executives"
+        ? {
+            hobbies: Array.isArray(row.hobbies) ? row.hobbies.join(", ") : "",
+            instagram:
+              typeof socials.instagram === "string" ? socials.instagram : "",
+            tiktok: typeof socials.tiktok === "string" ? socials.tiktok : "",
+            linkedin:
+              typeof socials.linkedin === "string" ? socials.linkedin : "",
+            x_handle: typeof socials.x === "string" ? socials.x : "",
+          }
+        : {}),
     });
     setMessage("");
   }
@@ -252,7 +293,10 @@ export default function AdminContentPage() {
     if (!supabase) return;
     const name = String(row.full_name ?? row.title ?? "this record");
     if (!window.confirm(`Delete ${name}? This cannot be undone.`)) return;
-    const { error } = await supabase.from(config.table).delete().eq("id", row.id);
+    const { error } = await supabase
+      .from(config.table)
+      .delete()
+      .eq("id", row.id);
     if (error) setMessage(error.message);
     else {
       setMessage("Record deleted.");
@@ -267,25 +311,63 @@ export default function AdminContentPage() {
           <span className="eyebrow">CONTENT MANAGEMENT</span>
           <h1>{config.heading}</h1>
         </div>
-        <Link className="text-link" to="/admin"><ArrowLeft size={16} /> Overview</Link>
+        <Link className="text-link" to="/admin">
+          <ArrowLeft size={16} /> Overview
+        </Link>
       </header>
 
-      {message && <p className="admin-message" role="status">{message}</p>}
+      {message && (
+        <p className="admin-message" role="status">
+          {message}
+        </p>
+      )}
 
       <section className="admin-editor-grid">
         <form className="admin-editor" onSubmit={save}>
           <div className="admin-editor-heading">
             <div>
-              <span className="eyebrow">{editingId ? "EDIT RECORD" : "NEW RECORD"}</span>
-              <h2>{editingId ? "Update details" : `Add ${config.label.toLowerCase()}`}</h2>
+              <span className="eyebrow">
+                {editingId ? "EDIT RECORD" : "NEW RECORD"}
+              </span>
+              <h2>
+                {editingId
+                  ? "Update details"
+                  : `Add ${config.label.toLowerCase()}`}
+              </h2>
             </div>
-            {editingId && <button type="button" className="admin-reset" onClick={() => { setEditingId(null); setDraft({ status: "draft" }); }}>Cancel</button>}
+            {editingId && (
+              <button
+                type="button"
+                className="admin-reset"
+                onClick={() => {
+                  setEditingId(null);
+                  setDraft({ status: "draft" });
+                }}
+              >
+                Cancel
+              </button>
+            )}
           </div>
 
-          {(kind === "lecturers" || kind === "staff" || kind === "events" || kind === "gallery") && (
+          {(kind === "lecturers" ||
+            kind === "staff" ||
+            kind === "events" ||
+            kind === "gallery") && (
             <label className="admin-field">
-              <span>{kind === "events" ? "Event cover image" : kind === "gallery" ? "Gallery image" : "Profile photograph"}</span>
-              <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={(event) => setSelectedFile(event.target.files?.[0] ?? null)} />
+              <span>
+                {kind === "events"
+                  ? "Event cover image"
+                  : kind === "gallery"
+                    ? "Gallery image"
+                    : "Profile photograph"}
+              </span>
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/avif"
+                onChange={(event) =>
+                  setSelectedFile(event.target.files?.[0] ?? null)
+                }
+              />
             </label>
           )}
 
@@ -294,7 +376,13 @@ export default function AdminContentPage() {
             if (field.type === "checkbox") {
               return (
                 <label className="admin-checkbox" key={field.name}>
-                  <input type="checkbox" checked={Boolean(value)} onChange={(event) => updateField(field, event.target.checked)} />
+                  <input
+                    type="checkbox"
+                    checked={Boolean(value)}
+                    onChange={(event) =>
+                      updateField(field, event.target.checked)
+                    }
+                  />
                   <span>{field.label}</span>
                 </label>
               );
@@ -303,7 +391,11 @@ export default function AdminContentPage() {
               return (
                 <label className="admin-field" key={field.name}>
                   <span>{field.label}</span>
-                  <select value={typeof value === "string" ? value : "draft"} required onChange={(event) => updateField(field, event.target.value)}>
+                  <select
+                    value={typeof value === "string" ? value : "draft"}
+                    required
+                    onChange={(event) => updateField(field, event.target.value)}
+                  >
                     <option value="draft">Draft</option>
                     <option value="published">Published</option>
                     <option value="archived">Archived</option>
@@ -315,39 +407,88 @@ export default function AdminContentPage() {
               return (
                 <label className="admin-field" key={field.name}>
                   <span>{field.label}</span>
-                  <textarea value={typeof value === "string" ? value : ""} required={field.required} onChange={(event) => updateField(field, event.target.value)} />
+                  <textarea
+                    value={typeof value === "string" ? value : ""}
+                    required={field.required}
+                    onChange={(event) => updateField(field, event.target.value)}
+                  />
                 </label>
               );
             }
             return (
               <label className="admin-field" key={field.name}>
                 <span>{field.label}</span>
-                <input type={field.type ?? "text"} value={typeof value === "string" || typeof value === "number" ? String(value) : ""} required={field.required} onChange={(event) => updateField(field, field.type === "number" ? Number(event.target.value) : event.target.value)} />
+                <input
+                  type={field.type ?? "text"}
+                  value={
+                    typeof value === "string" || typeof value === "number"
+                      ? String(value)
+                      : ""
+                  }
+                  required={field.required}
+                  onChange={(event) =>
+                    updateField(
+                      field,
+                      field.type === "number"
+                        ? Number(event.target.value)
+                        : event.target.value,
+                    )
+                  }
+                />
               </label>
             );
           })}
 
           <button className="button button-green admin-save" disabled={saving}>
-            <Check size={16} /> {saving ? uploading ? "Uploading…" : "Saving…" : editingId ? "Save changes" : "Create record"}
+            <Check size={16} />{" "}
+            {saving
+              ? uploading
+                ? "Uploading…"
+                : "Saving…"
+              : editingId
+                ? "Save changes"
+                : "Create record"}
           </button>
         </form>
 
         <section className="admin-list">
-          <div className="admin-list-heading"><span>RECORDS</span><small>{rows.length} shown</small></div>
-          {loading ? <Loading label="Loading records" /> : rows.length ? (
+          <div className="admin-list-heading">
+            <span>RECORDS</span>
+            <small>{rows.length} shown</small>
+          </div>
+          {loading ? (
+            <Loading label="Loading records" />
+          ) : rows.length ? (
             <div className="admin-record-list">
               {rows.map((row) => (
                 <article className="admin-record" key={String(row.id)}>
-                  <div><h3>{String(row.full_name ?? row.title ?? "Untitled")}</h3><p>{String(row.status ?? "draft")}</p></div>
+                  <div>
+                    <h3>{String(row.full_name ?? row.title ?? "Untitled")}</h3>
+                    <p>{String(row.status ?? "draft")}</p>
+                  </div>
                   <div className="admin-record-actions">
-                    <button type="button" aria-label="Edit record" onClick={() => edit(row)}><Pencil size={15} /></button>
-                    <button type="button" aria-label="Delete record" onClick={() => void remove(row)}><Trash2 size={15} /></button>
+                    <button
+                      type="button"
+                      aria-label="Edit record"
+                      onClick={() => edit(row)}
+                    >
+                      <Pencil size={15} />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Delete record"
+                      onClick={() => void remove(row)}
+                    >
+                      <Trash2 size={15} />
+                    </button>
                   </div>
                 </article>
               ))}
             </div>
           ) : (
-            <div className="empty-state"><p>No records have been added yet.</p></div>
+            <div className="empty-state">
+              <p>No records have been added yet.</p>
+            </div>
           )}
         </section>
       </section>

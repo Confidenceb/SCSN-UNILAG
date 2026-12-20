@@ -78,12 +78,24 @@ export default function AdminLayout() {
         <Link className="admin-nav-active" to="/admin">
           <ShieldCheck size={17} /> Overview
         </Link>
-        <Link className="admin-nav-link" to="/admin/content/lecturers">Lecturers</Link>
-        <Link className="admin-nav-link" to="/admin/content/staff">Non-teaching staff</Link>
-        <Link className="admin-nav-link" to="/admin/content/executives">Executives</Link>
-        <Link className="admin-nav-link" to="/admin/content/announcements">Announcements</Link>
-        <Link className="admin-nav-link" to="/admin/content/events">Events</Link>
-        <Link className="admin-nav-link" to="/admin/content/gallery">Gallery</Link>
+        <Link className="admin-nav-link" to="/admin/content/lecturers">
+          Lecturers
+        </Link>
+        <Link className="admin-nav-link" to="/admin/content/staff">
+          Non-teaching staff
+        </Link>
+        <Link className="admin-nav-link" to="/admin/content/executives">
+          Executives
+        </Link>
+        <Link className="admin-nav-link" to="/admin/content/announcements">
+          Announcements
+        </Link>
+        <Link className="admin-nav-link" to="/admin/content/events">
+          Events
+        </Link>
+        <Link className="admin-nav-link" to="/admin/content/gallery">
+          Gallery
+        </Link>
         <p className="admin-sidebar-note">
           Content management modules are being added in phases. Database
           permissions are active.

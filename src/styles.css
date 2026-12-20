@@ -1115,7 +1115,9 @@ button {
   color: #c7d3c8;
   font-size: 11px;
   border-radius: 4px;
-  transition: background-color 220ms ease, color 220ms ease;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
 }
 .admin-nav-link:hover,
 .admin-nav-link:focus-visible {
@@ -1226,7 +1228,7 @@ button {
 }
 .admin-editor-grid {
   display: grid;
-  grid-template-columns: minmax(300px, 1fr) minmax(260px, .75fr);
+  grid-template-columns: minmax(300px, 1fr) minmax(260px, 0.75fr);
   gap: 18px;
   margin-top: 24px;
 }
@@ -1275,7 +1277,9 @@ button {
   padding: 10px 12px;
   outline: none;
   font-size: 13px;
-  transition: border-color 220ms ease, box-shadow 220ms ease;
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease;
 }
 .admin-field textarea {
   min-height: 110px;
@@ -1296,12 +1300,28 @@ button {
   font-size: 12px;
   font-weight: 700;
 }
-.admin-checkbox input { accent-color: var(--green); }
-.admin-save { width: 100%; }
-.admin-list { padding: 18px; }
-.admin-list-heading { color: #718174; font-size: 10px; letter-spacing: .12em; }
-.admin-list-heading small { letter-spacing: 0; color: #8a958c; }
-.admin-record-list { display: grid; gap: 8px; }
+.admin-checkbox input {
+  accent-color: var(--green);
+}
+.admin-save {
+  width: 100%;
+}
+.admin-list {
+  padding: 18px;
+}
+.admin-list-heading {
+  color: #718174;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+.admin-list-heading small {
+  letter-spacing: 0;
+  color: #8a958c;
+}
+.admin-record-list {
+  display: grid;
+  gap: 8px;
+}
 .admin-record {
   display: flex;
   align-items: center;
@@ -1321,9 +1341,12 @@ button {
   color: #7b897f;
   font-size: 10px;
   text-transform: uppercase;
-  letter-spacing: .08em;
+  letter-spacing: 0.08em;
 }
-.admin-record-actions { display: flex; gap: 5px; }
+.admin-record-actions {
+  display: flex;
+  gap: 5px;
+}
 .admin-record-actions button {
   width: 34px;
   height: 34px;
@@ -1333,9 +1356,14 @@ button {
   display: grid;
   place-items: center;
 }
-.admin-record-actions button:hover { background: #edf2ea; color: var(--green); }
+.admin-record-actions button:hover {
+  background: #edf2ea;
+  color: var(--green);
+}
 @media (max-width: 900px) {
-  .admin-editor-grid { grid-template-columns: 1fr; }
+  .admin-editor-grid {
+    grid-template-columns: 1fr;
+  }
 }
 @media (max-width: 1230px) {
   .welcome-strip,
