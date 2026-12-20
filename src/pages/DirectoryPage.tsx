@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowDownToLine, Search } from "lucide-react";
+import { Link } from "react-router-dom";
 import Loading from "../components/Loading";
 import DataPlaceholder from "../components/DataPlaceholder";
 import { isSupabaseConfigured, supabase } from "../lib/supabase";
@@ -38,6 +39,11 @@ type Row = {
   hobbies?: string[];
   socials?: Record<string, string>;
   biography?: string;
+  role_title?: string;
+  unit?: string;
+  qualification?: string;
+  levels?: { name?: string };
+  academic_programs?: { name?: string };
 };
 const config: Record<
   Kind,
@@ -188,9 +194,13 @@ export default function DirectoryPage({ kind }: { kind: Kind }) {
     setError("");
     let request = supabase
       .from(page.table)
-      .select("*")
+      .select(
+        kind === "courses" ? "*, levels(name), academic_programs(name)" : "*",
+      )
       .eq("status", "published")
-      .order("created_at", { ascending: false })
+      .order(kind === "courses" ? "course_code" : "created_at", {
+        ascending: kind === "courses",
+      })
       .range(pageNumber * pageSize, pageNumber * pageSize + pageSize);
     if (query.trim()) request = request.ilike(page.search, `%${query.trim()}%`);
     request.then(async ({ data, error: resultError }) => {
@@ -201,7 +211,7 @@ export default function DirectoryPage({ kind }: { kind: Kind }) {
         );
       else {
         const result = await Promise.all(
-          ((data ?? []) as Row[]).map(async (row) => {
+          ((data ?? []) as unknown as Row[]).map(async (row) => {
             const path =
               row.photo_path ?? row.cover_image_path ?? row.storage_path;
             if (!path || !supabase) return row;
@@ -226,6 +236,10 @@ export default function DirectoryPage({ kind }: { kind: Kind }) {
       active = false;
     };
   }, [kind, page.table, page.search, pageNumber, query]);
+
+  const curatedDriveUrl = import.meta.env.VITE_CURATED_RESOURCE_DRIVE_URL as
+    | string
+    | undefined;
 
   return (
     <section className="page-shell">
@@ -256,6 +270,20 @@ export default function DirectoryPage({ kind }: { kind: Kind }) {
             : "Database not connected"}
         </span>
       </div>
+      {kind === "materials" && curatedDriveUrl && (
+        <a
+          className="drive-resource-banner"
+          href={curatedDriveUrl}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <span>
+            <strong>Department study resources</strong>
+            <small>Open the curated Google Drive library</small>
+          </span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      )}
       {!isSupabaseConfigured ? (
         <DataPlaceholder
           description={`The ${page.noun} directory is ready. Connect the database and add verified records when the handbook or approved SCSN records are available.`}
@@ -268,78 +296,109 @@ export default function DirectoryPage({ kind }: { kind: Kind }) {
       ) : rows.length ? (
         <>
           <div className="directory-grid">
-            {rows.map((row) => {
-              const name =
-                row.full_name ?? row.title ?? row.name ?? "Department entry";
-              const subline =
-                row.position ??
-                row.designation ??
-                row.course_code ??
-                row.academic_level ??
-                row.material_type ??
-                "";
-              const executiveDetails =
-                kind === "executives"
-                  ? [
-                      row.level_text,
-                      row.birthday ? `Birthday: ${row.birthday}` : "",
-                      row.nickname ? `Known as ${row.nickname}` : "",
-                      row.hobbies?.length
-                        ? `Hobbies: ${row.hobbies.join(", ")}`
-                        : "",
-                    ]
-                      .filter(Boolean)
-                      .join(" · ")
-                  : "";
-              const body =
-                row.specialization ??
-                row.description ??
-                row.biography ??
-                executiveDetails;
-              const socials =
-                kind === "executives" && row.socials
-                  ? Object.entries(row.socials).filter(([, value]) =>
-                      Boolean(value),
-                    )
-                  : [];
-              return (
-                <article className="directory-card" key={row.id}>
-                  {row.image_url && (
-                    <div className="directory-photo">
-                      <img
-                        src={row.image_url}
-                        alt={row.alt_text ?? ""}
-                        loading="lazy"
-                      />
-                    </div>
-                  )}
-                  <div className="directory-card-body">
-                    {subline && <span className="eyebrow">{subline}</span>}
-                    <h2>{name}</h2>
-                    {body && <p>{body}</p>}
-                    {socials.length > 0 && (
-                      <div className="social-details">
-                        {socials.map(([network, handle]) => (
-                          <span key={network}>
-                            <strong>{network}</strong>: {handle}
-                          </span>
-                        ))}
+            {[...rows]
+              .sort((a, b) => {
+                if (kind !== "courses") return 0;
+                const levelA = Number(
+                  String(a.levels?.name ?? "0").match(/\d+/)?.[0] ?? 0,
+                );
+                const levelB = Number(
+                  String(b.levels?.name ?? "0").match(/\d+/)?.[0] ?? 0,
+                );
+                if (levelA !== levelB) return levelA - levelB;
+                const programA = String(a.academic_programs?.name ?? "");
+                const programB = String(b.academic_programs?.name ?? "");
+                if (programA !== programB)
+                  return programA.localeCompare(programB);
+                return String(a.course_code ?? "").localeCompare(
+                  String(b.course_code ?? ""),
+                );
+              })
+              .map((row) => {
+                const name =
+                  row.full_name ?? row.title ?? row.name ?? "Department entry";
+                const subline =
+                  row.position ??
+                  row.designation ??
+                  (kind === "courses"
+                    ? `${row.course_code ?? ""}${row.academic_programs?.name ? ` · ${row.academic_programs.name}` : ""}${row.levels?.name ? ` · ${row.levels.name}` : ""}`
+                    : (row.academic_level ?? row.material_type ?? ""));
+                const executiveDetails =
+                  kind === "executives"
+                    ? [
+                        row.level_text,
+                        row.birthday ? `Birthday: ${row.birthday}` : "",
+                        row.nickname ? `Known as ${row.nickname}` : "",
+                        row.hobbies?.length
+                          ? `Hobbies: ${row.hobbies.join(", ")}`
+                          : "",
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")
+                    : "";
+                const body =
+                  kind === "lecturers"
+                    ? [row.qualification, row.designation, row.specialization]
+                        .filter(Boolean)
+                        .join(" · ")
+                    : kind === "staff"
+                      ? [row.role_title, row.unit, row.biography]
+                          .filter(Boolean)
+                          .join(" · ")
+                      : (row.specialization ??
+                        row.description ??
+                        row.biography ??
+                        executiveDetails);
+                const socials =
+                  kind === "executives" && row.socials
+                    ? Object.entries(row.socials).filter(([, value]) =>
+                        Boolean(value),
+                      )
+                    : [];
+                return (
+                  <article className="directory-card" key={row.id}>
+                    {row.image_url && (
+                      <div className="directory-photo">
+                        <img
+                          src={row.image_url}
+                          alt={row.alt_text ?? ""}
+                          loading="lazy"
+                        />
                       </div>
                     )}
-                    {row.download_url && (
-                      <a
-                        className="text-link"
-                        href={row.download_url}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        Open resource <ArrowDownToLine size={15} />
-                      </a>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
+                    <div className="directory-card-body">
+                      {subline && <span className="eyebrow">{subline}</span>}
+                      <h2>
+                        {kind === "lecturers" ? (
+                          <Link to={`/lecturers/${row.id}`}>{name}</Link>
+                        ) : (
+                          name
+                        )}
+                      </h2>
+                      {body && <p>{body}</p>}
+                      {socials.length > 0 && (
+                        <div className="social-details">
+                          {socials.map(([network, handle]) => (
+                            <span key={network}>
+                              <strong>{network}</strong>: {handle}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                      {row.download_url && (
+                        <a
+                          className="text-link"
+                          href={row.download_url}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Open resource <ArrowDownToLine size={15} />
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
           </div>
           <div className="pagination">
             <button

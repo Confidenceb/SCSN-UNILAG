@@ -359,6 +359,61 @@ for (const course of handbookData.courses) {
     );
 }
 
+const peopleExtractorPath = path.join(
+  process.cwd(),
+  "scripts",
+  "extract-handbook-people.py",
+);
+const peopleExtracted = spawnSync(
+  pythonExecutable,
+  [peopleExtractorPath, pdfPath],
+  { encoding: "utf8", cwd: process.cwd() },
+);
+if (peopleExtracted.status !== 0) {
+  throw new Error(
+    `Handbook people extraction failed: ${peopleExtracted.stderr || peopleExtracted.stdout}`,
+  );
+}
+const peopleData = JSON.parse(peopleExtracted.stdout);
+
+for (const lecturer of peopleData.lecturers) {
+  const { error } = await supabase.from("lecturers").upsert(
+    {
+      full_name: lecturer.name,
+      qualification: lecturer.qualification || null,
+      designation: lecturer.designation || null,
+      specialization: lecturer.specialization || null,
+      status: "published",
+    },
+    { onConflict: "full_name" },
+  );
+  if (error)
+    throw new Error(
+      `Lecturer enrichment failed for ${lecturer.name}: ${error.message}`,
+    );
+}
+
+for (const staffMember of peopleData.staff) {
+  const { error } = await supabase.from("non_teaching_staff").upsert(
+    {
+      full_name: staffMember.name,
+      role_title: staffMember.designation,
+      unit: staffMember.unit,
+      biography: staffMember.qualification || null,
+      status: "published",
+    },
+    { onConflict: "full_name" },
+  );
+  if (error)
+    throw new Error(
+      `Staff import failed for ${staffMember.name}: ${error.message}`,
+    );
+}
+
+console.log(
+  `Imported ${executives.length} executives, ${handbookData.academic_staff.length} academic staff, ${peopleData.lecturers.length} enriched lecturer profiles, ${peopleData.staff.length} technical/administrative staff, and ${handbookData.courses.length} courses.`,
+);
+
 console.log(
   `Imported ${executives.length} executives, ${handbookData.academic_staff.length} academic staff, ${handbookData.courses.length} undergraduate courses, and uploaded ${handbookName}.`,
 );

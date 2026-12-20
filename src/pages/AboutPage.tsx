@@ -1,6 +1,5 @@
 import { ArrowUpRight, FlaskConical, Microscope, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
-import DataPlaceholder from "../components/DataPlaceholder";
 
 export default function AboutPage() {
   return (
@@ -17,52 +16,73 @@ export default function AboutPage() {
           the SCSN UNILAG community.
         </p>
       </div>
-      <div className="about-callout">
-        <span className="eyebrow">A NOTE ON OUR INFORMATION</span>
+      <article className="about-callout">
+        <span className="eyebrow">HISTORICAL BACKGROUND</span>
         <p>
-          Department history, programmes, vision, mission and facilities will be
-          published here once verified against the official department handbook.
-          No unverified details are presented as fact.
+          The Faculty of Science was established in October 1964 with the
+          Schools of Biological Sciences and Mathematical & Physical Sciences.
+          The Department of Chemistry was one of its foundation departments and
+          graduated its first B.Sc. Honours students in 1967.
         </p>
+      </article>
+
+      <div className="about-content-grid">
+        <article>
+          <span className="eyebrow">PHILOSOPHY OF THE DEGREE PROGRAMME</span>
+          <p>
+            The Bachelor of Science programmes in Chemistry and Industrial
+            Chemistry provide adequate exposure across Chemistry and relevant
+            courses in Mathematics, Physics, Computer Science and Chemical
+            Engineering. Graduates are prepared for industry, agriculture,
+            environmental management, research and teaching, as well as
+            self-employment and entrepreneurial opportunities.
+          </p>
+        </article>
+        <article>
+          <span className="eyebrow">STRUCTURE OF THE DEPARTMENT</span>
+          <p>
+            The Department offers undergraduate and postgraduate programmes
+            leading to B.Sc., M.Sc., M.Phil. and Ph.D. degrees. It supports
+            research across analytical, environmental, applied, bio-organic,
+            inorganic, bio-inorganic, organometallic, organic and physical
+            chemistry, with emerging work in nanochemistry and materials
+            science.
+          </p>
+        </article>
       </div>
-      <div className="about-data-grid">
-        {[
-          [
-            "Department history",
-            "History, milestones and verified background from the department handbook.",
-          ],
-          [
-            "Vision & mission",
-            "Official vision and mission statements, transcribed from an approved source.",
-          ],
-          [
-            "Academic programmes",
-            "Programme names, degree information and approved curriculum details.",
-          ],
-          [
-            "Facilities",
-            "Verified laboratories, facilities and departmental resources.",
-          ],
-        ].map(([title, description]) => (
-          <DataPlaceholder
-            key={title}
-            title={title}
-            description={description}
-            fields={[
-              "Source: department handbook",
-              "Status: awaiting verified content",
-            ]}
-          />
-        ))}
-      </div>
+
+      <article className="about-objectives">
+        <span className="eyebrow">OBJECTIVES OF THE DEGREE PROGRAMME</span>
+        <ol>
+          <li>
+            Provide instruction and facilities for acquiring knowledge in
+            Chemistry and Industrial Chemistry.
+          </li>
+          <li>
+            Make these facilities accessible to qualified learners and encourage
+            learning without discrimination.
+          </li>
+          <li>
+            Give students academic and technical knowledge for industry,
+            government agencies, research institutes and academia.
+          </li>
+          <li>
+            Produce graduates who understand core Chemistry concepts and can
+            adapt to national and international contexts.
+          </li>
+          <li>
+            Develop high-quality graduates with entrepreneurial instincts who
+            can create innovations and establish start-ups or R&D units.
+          </li>
+        </ol>
+      </article>
       <div className="about-pillars">
         <article>
           <FlaskConical />
           <span>01</span>
           <h2>Academic programmes</h2>
           <p>
-            Verified programme information will be available when the department
-            handbook is provided.
+            B.Sc. programmes in Chemistry and Industrial Chemistry, plus M.Sc., M.Phil. and Ph.D. postgraduate programmes.
           </p>
           <Link to="/courses">
             Explore courses <ArrowUpRight size={15} />
@@ -73,8 +93,7 @@ export default function AboutPage() {
           <span>02</span>
           <h2>People & facilities</h2>
           <p>
-            Discover lecturers and the non-teaching staff supporting the
-            department.
+            Excellent teaching laboratories and modern research facilities support academic and technical work across the department.
           </p>
           <Link to="/staff">
             Meet department staff <ArrowUpRight size={15} />

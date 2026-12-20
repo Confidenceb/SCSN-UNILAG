@@ -12,6 +12,7 @@ const EventsPage = lazy(() => import("./pages/EventsPage"));
 const AdminLoginPage = lazy(() => import("./pages/AdminLoginPage"));
 const AdminDashboardPage = lazy(() => import("./pages/AdminDashboardPage"));
 const AdminContentPage = lazy(() => import("./pages/AdminContentPage"));
+const LecturerDetailPage = lazy(() => import("./pages/LecturerDetailPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 export default function App() {
@@ -33,6 +34,7 @@ export default function App() {
                 path="/lecturers"
                 element={<DirectoryPage kind="lecturers" />}
               />
+              <Route path="/lecturers/:id" element={<LecturerDetailPage />} />
               <Route path="/staff" element={<DirectoryPage kind="staff" />} />
               <Route
                 path="/executives"

@@ -2209,6 +2209,28 @@ body {
 .directory-card p {
   font-size: 14px;
 }
+.drive-resource-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 18px;
+  padding: 16px 18px;
+  background: #e9eee5;
+  border: 1px solid #d2dccf;
+  color: var(--green);
+}
+.drive-resource-banner > span:first-child {
+  display: grid;
+  gap: 4px;
+}
+.drive-resource-banner strong {
+  font: 600 15px var(--serif);
+}
+.drive-resource-banner small {
+  color: #66776b;
+  font-size: 11px;
+}
 .directory-card-body {
   padding: 24px;
 }
@@ -2693,6 +2715,113 @@ body {
   }
   .ambient-bubbles {
     opacity: 0.62;
+  }
+}
+.about-content-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 24px 0;
+}
+.about-content-grid article,
+.about-objectives {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 24px;
+}
+.about-content-grid article p,
+.about-objectives li {
+  color: #5f7064;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.about-objectives {
+  margin-bottom: 42px;
+}
+.about-objectives ol {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding-left: 20px;
+}
+.lecturer-detail > .text-link {
+  margin-bottom: 30px;
+}
+.lecturer-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+.lecturer-detail-avatar {
+  width: 120px;
+  height: 120px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  border: 1px solid #c9d5c7;
+  background: #edf2ea;
+  display: grid;
+  place-items: center;
+  color: #55715d;
+  font: 700 24px var(--serif);
+}
+.lecturer-detail-header h1 {
+  font: 600 42px var(--serif);
+  letter-spacing: -0.04em;
+  margin: 8px 0 6px;
+}
+.lecturer-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.lecturer-detail-grid article,
+.lecturer-publications {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 24px;
+}
+.lecturer-detail-grid article p,
+.lecturer-publications li {
+  color: #5f7064;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+.detail-tags span {
+  padding: 6px 9px;
+  background: #edf2ea;
+  color: #4d6855;
+  font-size: 11px;
+}
+.lecturer-publications {
+  margin-top: 16px;
+}
+.lecturer-publications ol {
+  margin: 14px 0 0;
+  padding-left: 20px;
+}
+@media (max-width: 900px) {
+  .about-content-grid,
+  .lecturer-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .lecturer-detail-header {
+    align-items: flex-start;
+  }
+  .lecturer-detail-avatar {
+    width: 82px;
+    height: 82px;
+  }
+  .lecturer-detail-header h1 {
+    font-size: 30px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

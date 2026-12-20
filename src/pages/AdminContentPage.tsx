@@ -27,8 +27,14 @@ const configs: Record<string, ContentConfig> = {
     heading: "Lecturer profiles",
     fields: [
       { name: "full_name", label: "Full name", required: true },
+      { name: "qualification", label: "Qualification" },
       { name: "designation", label: "Academic designation" },
       { name: "specialization", label: "Specialisation" },
+      {
+        name: "research_details",
+        label: "Research details / biography",
+        type: "textarea",
+      },
       { name: "biography", label: "Biography", type: "textarea" },
       { name: "official_email", label: "Official email" },
       { name: "profile_url", label: "Official profile URL" },
@@ -216,11 +222,13 @@ export default function AdminContentPage() {
           ? "lecturers"
           : kind === "staff"
             ? "non-teaching-staff"
-            : kind === "events"
-              ? "events"
-              : "gallery";
+            : kind === "executives"
+              ? "executives"
+              : kind === "events"
+                ? "events"
+                : "gallery";
       const field =
-        kind === "lecturers" || kind === "staff"
+        kind === "lecturers" || kind === "staff" || kind === "executives"
           ? "photo_path"
           : kind === "events"
             ? "cover_image_path"
@@ -351,6 +359,7 @@ export default function AdminContentPage() {
 
           {(kind === "lecturers" ||
             kind === "staff" ||
+            kind === "executives" ||
             kind === "events" ||
             kind === "gallery") && (
             <label className="admin-field">
