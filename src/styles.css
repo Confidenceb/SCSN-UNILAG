@@ -2321,7 +2321,7 @@ body {
   pointer-events: none;
   contain: strict;
   opacity: 0.82;
-  mix-blend-mode: screen;
+  mix-blend-mode: normal;
 }
 .app-content {
   position: relative;
@@ -2332,16 +2332,158 @@ body {
   bottom: -50px;
   width: var(--ambient-size, 12px);
   height: var(--ambient-size, 12px);
-  border: 1px solid #d5e5d277;
+  border: 1px solid #78a87f99;
   border-radius: 50%;
   background: radial-gradient(
     circle at 30% 25%,
-    #fff8 0 7%,
-    #d7eddf18 55%,
+    #efffed55 0 7%,
+    #9bc8a936 55%,
     transparent 76%
   );
+  box-shadow: inset -2px -2px 5px #80a98614, 0 0 10px #8dbd9412;
   animation: ambient-rise var(--ambient-duration, 18s) linear infinite;
   animation-delay: var(--ambient-delay, 0s);
+}
+
+/* SCSN branding and a quiet laboratory sketch for the home hero. */
+.logo-frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #fff;
+  flex: 0 0 auto;
+}
+.logo-frame img {
+  position: absolute;
+  width: 155%;
+  height: 155%;
+  max-width: none;
+  left: -27.5%;
+  top: -27.5%;
+  object-fit: contain;
+}
+.brand-logo-frame {
+  width: 51px;
+  height: 51px;
+}
+.footer-logo-frame {
+  width: 51px;
+  height: 51px;
+  box-shadow: 0 2px 12px #0002;
+}
+.admin-brand-logo {
+  width: 42px;
+  height: 42px;
+}
+.hero-content {
+  max-width: min(610px, 54vw);
+}
+.hero-lab {
+  position: absolute;
+  z-index: 0;
+  width: min(33vw, 350px);
+  height: 360px;
+  right: calc(11% + 30px);
+  top: 56%;
+  transform: translateY(-50%);
+  color: #d7e5d4;
+  pointer-events: none;
+}
+.lab-illustration {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0.43;
+  filter: drop-shadow(0 12px 24px #071f1830);
+}
+.lab-glass {
+  stroke: #d7e5d4a6;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lab-liquid {
+  fill: #a5c99d29;
+  stroke: #bad7b395;
+  stroke-width: 1.5;
+}
+.lab-bubble,
+.lab-atom {
+  fill: #d9e7c8;
+  fill-opacity: 0.75;
+}
+.lab-bond {
+  stroke: #c6d9c288;
+  stroke-width: 1.3;
+  stroke-dasharray: 3 3;
+}
+.lab-stand {
+  stroke: #d7e5d477;
+}
+.hero-equation {
+  position: absolute;
+  padding: 8px 11px;
+  border: 1px solid #d7e5d422;
+  background: #0c302575;
+  color: #e0e9dd;
+  font: 500 11px/1.2 "DM Sans", sans-serif;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px #071f1820;
+  backdrop-filter: blur(5px);
+}
+.hero-equation span {
+  color: #b8d39f;
+  padding: 0 4px;
+}
+.hero-equation-one {
+  right: 0;
+  top: 20%;
+}
+.hero-equation-two {
+  left: 0;
+  bottom: 15%;
+  font-size: 9px;
+}
+@media (max-width: 900px) {
+  .hero-content {
+    max-width: 55vw;
+  }
+  .hero-lab {
+    width: 32vw;
+    height: 320px;
+    right: calc(11% + 30px);
+    top: 56%;
+  }
+  .hero-equation {
+    font-size: 9px;
+    padding: 7px 8px;
+  }
+  .hero-equation-two {
+    font-size: 8px;
+    white-space: normal;
+    max-width: 190px;
+  }
+}
+@media (max-width: 600px) {
+  .hero-content {
+    max-width: 100%;
+  }
+  .hero-lab {
+    width: 190px;
+    height: 200px;
+    right: -65px;
+    top: 63%;
+    transform: translateY(-50%);
+    opacity: 0.32;
+  }
+  .brand-logo-frame,
+  .footer-logo-frame {
+    width: 44px;
+    height: 44px;
+  }
 }
 .ambient-bubble-one {
   left: 8%;

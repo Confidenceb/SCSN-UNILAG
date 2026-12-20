@@ -21,12 +21,14 @@ export default function EventsPage() {
   useEffect(() => {
     let active = true;
     if (!supabase) return;
-    supabase
-      .from("events")
-      .select("id,title,description,starts_at,venue,category,cover_image_path")
-      .eq("status", "published")
-      .order("starts_at", { ascending: true })
-      .limit(24)
+    void Promise.resolve(
+      supabase
+        .from("events")
+        .select("id,title,description,starts_at,venue,category,cover_image_path")
+        .eq("status", "published")
+        .order("starts_at", { ascending: true })
+        .limit(24),
+    )
       .then(async ({ data, error: queryError }) => {
         if (!active) return;
         const eventsWithImages = await Promise.all(
@@ -43,7 +45,12 @@ export default function EventsPage() {
         if (!active) return;
         setEvents(eventsWithImages);
         setError(Boolean(queryError));
-        setLoading(false);
+      })
+      .catch(() => {
+        if (active) setError(true);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
       });
     return () => {
       active = false;

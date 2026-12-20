@@ -3,6 +3,7 @@ import { ArrowLeft, LogOut, ShieldCheck } from "lucide-react";
 import { Link, Navigate, Outlet, useNavigate } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
 import Loading from "../Loading";
+import scsnLogo from "../../imgs/scsn-logo.png";
 
 export default function AdminLayout() {
   const navigate = useNavigate();
@@ -66,8 +67,8 @@ export default function AdminLayout() {
     <div className="admin-shell">
       <aside className="admin-sidebar">
         <Link className="admin-brand" to="/">
-          <span className="brand-mark">
-            C<span>·</span>
+          <span className="logo-frame admin-brand-logo">
+            <img src={scsnLogo} alt="" />
           </span>
           <span>
             <strong>SCSN ADMIN</strong>
@@ -83,6 +84,9 @@ export default function AdminLayout() {
         </Link>
         <Link className="admin-nav-link" to="/admin/content/staff">
           Non-teaching staff
+        </Link>
+        <Link className="admin-nav-link" to="/admin/content/courses">
+          Courses
         </Link>
         <Link className="admin-nav-link" to="/admin/content/executives">
           Executives

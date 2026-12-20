@@ -9,7 +9,7 @@ The official digital home for the Chemistry Department, University of Lagos, and
 - React 19, TypeScript, Vite and React Router with lazy-loaded public pages.
 - Supabase client isolated in `src/lib` and configured through Vite environment variables.
 - Public routes for department information, lecturers, **non-teaching staff**, executives, course representatives, courses, materials, events, announcements and gallery.
-- Admin sign-in and protected dashboard shell at `/admin`; CRUD screens are a later delivery phase.
+- Admin sign-in and protected content editors for lecturers, non-teaching staff, executives, announcements, events and gallery entries.
 - Initial relational schema, role/permission model, RLS and Storage policies in `supabase/migrations/`.
 - Departmental data is not fabricated. The official handbook and supplied SCSN logo are needed before real content is entered.
 
@@ -44,7 +44,7 @@ The site remains viewable without Supabase credentials; database-backed sections
 ## Supabase setup
 
 1. Create a Supabase project and keep its database and storage independent of the frontend host.
-2. Apply `supabase/migrations/202612200001_initial_schema.sql` using the Supabase CLI (`supabase db push` after linking the project) or the SQL editor. Review SQL changes before applying them to a live project.
+2. Link the CLI to the intended Supabase project, then apply **all** checked-in migrations with `npx supabase db push`. For production, first confirm the linked project reference in the CLI output and review the migration plan. The migrations create the schema and RLS policies; they do not populate departmental content.
 3. Add an administrator through the Supabase Auth dashboard or a controlled invite process; public registration is intentionally not implemented.
 4. After the Auth user exists, use the SQL editor while signed in as the project owner to provision the profile role. Replace the placeholders with that user's Auth UUID:
 
@@ -73,6 +73,14 @@ The site remains viewable without Supabase credentials; database-backed sections
 - Course representative contact data is stored separately and is public only when explicitly authorised.
 - Uploaded files belong in Supabase Storage, never in the Git repository.
 - Store only the project URL and publishable/anon key in frontend environment variables. Protect the service-role key as a backend-only secret.
+
+### Production data and frontend configuration
+
+- `.env.local` is for this developer workspace. Here it points to local Supabase at `127.0.0.1`; records visible during local development are not automatically present in the hosted project.
+- Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in the frontend host's build environment to the intended production project's URL and publishable/anon key. Rebuild/redeploy the frontend after changing either value. Never set a service-role key in a `VITE_` variable.
+- The department import script (`scripts/import-local-department-data.ps1`) deliberately refuses non-local Supabase and reads a handbook PDF from a developer-specific Downloads path. It imports handbook-derived records, does not upload the PDF, and does not import the separately managed executive roster. It is not a production importer. Review the extracted records before moving them to production.
+- The public site queries published records only. PostgreSQL RLS controls anonymous reads, and course representative contact details are stored separately and exposed only when explicitly authorised. Keep these policies in place when applying migrations or importing data.
+- Before launch, verify that the production project has all migrations applied, inspect the published rows and Storage objects in that project, and test the deployed site against that same project. An empty production table is expected until approved records are transferred there.
 
 ## Deployment
 

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import scsnLogo from "../../imgs/scsn-logo.png";
 
 const links = [
   ["About", "/about"],
@@ -56,6 +57,9 @@ export default function SiteLayout() {
           aria-label="Chemistry UNILAG home"
           onClick={() => setMenuOpen(false)}
         >
+          <span className="logo-frame brand-logo-frame">
+            <img src={scsnLogo} alt="" />
+          </span>
           <span className="brand-copy">
             <strong>CHEMISTRY</strong>
             <small>UNIVERSITY OF LAGOS</small>
@@ -94,6 +98,9 @@ export default function SiteLayout() {
       <footer className="site-footer">
         <div className="footer-main">
           <div className="footer-brand">
+            <span className="logo-frame footer-logo-frame">
+              <img src={scsnLogo} alt="" />
+            </span>
             <div>
               <strong>Chemistry, UNILAG</strong>
               <p>A home for discovery, learning and community.</p>

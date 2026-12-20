@@ -7,7 +7,7 @@ import { supabase } from "../lib/supabase";
 type Field = {
   name: string;
   label: string;
-  type?: "text" | "textarea" | "number" | "checkbox";
+  type?: "text" | "textarea" | "number" | "checkbox" | "select";
   required?: boolean;
 };
 
@@ -75,6 +75,21 @@ const configs: Record<string, ContentConfig> = {
       { name: "status", label: "Status", required: true },
     ],
   },
+  courses: {
+    label: "Courses",
+    table: "courses",
+    permission: "manage.courses",
+    heading: "Course catalogue",
+    fields: [
+      { name: "program_id", label: "Programme", type: "select", required: true },
+      { name: "level_id", label: "Level", type: "select", required: true },
+      { name: "course_code", label: "Course code", required: true },
+      { name: "title", label: "Course title", required: true },
+      { name: "credit_units", label: "Credit units", type: "number", required: true },
+      { name: "description", label: "Description", type: "textarea" },
+      { name: "status", label: "Status", required: true },
+    ],
+  },
   announcements: {
     label: "Announcements",
     table: "announcements",
@@ -136,6 +151,12 @@ export default function AdminContentPage() {
   const [uploading, setUploading] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [message, setMessage] = useState("");
+  const [programOptions, setProgramOptions] = useState<
+    Array<{ id: string; name: string }>
+  >([]);
+  const [levelOptions, setLevelOptions] = useState<
+    Array<{ id: string; name: string; program_id: string }>
+  >([]);
 
   async function loadRows() {
     if (!supabase) return;
@@ -154,10 +175,31 @@ export default function AdminContentPage() {
     setDraft({ status: "draft" });
     setEditingId(null);
     void loadRows();
-  }, [config.table]);
+    setProgramOptions([]);
+    setLevelOptions([]);
+    if (kind !== "courses" || !supabase) return;
+    void Promise.all([
+      supabase.from("academic_programs").select("id,name").order("name"),
+      supabase
+        .from("levels")
+        .select("id,name,program_id")
+        .order("sort_order"),
+    ]).then(([programResult, levelResult]) => {
+      if (programResult.error || levelResult.error) {
+        setMessage("Course programme options could not be loaded.");
+        return;
+      }
+      setProgramOptions(programResult.data ?? []);
+      setLevelOptions(levelResult.data ?? []);
+    });
+  }, [config.table, kind]);
 
   function updateField(field: Field, value: unknown) {
-    setDraft((current) => ({ ...current, [field.name]: value }));
+    setDraft((current) => ({
+      ...current,
+      [field.name]: value,
+      ...(field.name === "program_id" ? { level_id: "" } : {}),
+    }));
   }
 
   async function save(event: FormEvent) {
@@ -424,11 +466,45 @@ export default function AdminContentPage() {
                 </label>
               );
             }
+            if (field.type === "select") {
+              const options: Array<{
+                id: string;
+                name: string;
+                program_id?: string;
+              }> =
+                field.name === "program_id"
+                  ? programOptions.map((program) => ({ ...program }))
+                  : levelOptions.filter(
+                      (level) => level.program_id === String(draft.program_id ?? ""),
+                    );
+              return (
+                <label className="admin-field" key={field.name}>
+                  <span>{field.label}</span>
+                  <select
+                    value={typeof value === "string" ? value : ""}
+                    required={field.required}
+                    disabled={options.length === 0}
+                    onChange={(event) => updateField(field, event.target.value)}
+                  >
+                    <option value="">
+                      {options.length ? `Choose ${field.label.toLowerCase()}` : "No options available"}
+                    </option>
+                    {options.map((option) => (
+                      <option key={option.id} value={option.id}>
+                        {field.name === "program_id"
+                          ? option.name
+                          : `${option.name} · ${programOptions.find((program) => program.id === (option as { program_id?: string }).program_id)?.name ?? "Programme"}`}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              );
+            }
             return (
               <label className="admin-field" key={field.name}>
                 <span>{field.label}</span>
                 <input
-                  type={field.type ?? "text"}
+                  type={field.type === "number" ? "number" : "text"}
                   value={
                     typeof value === "string" || typeof value === "number"
                       ? String(value)
@@ -473,6 +549,11 @@ export default function AdminContentPage() {
                 <article className="admin-record" key={String(row.id)}>
                   <div>
                     <h3>{String(row.full_name ?? row.title ?? "Untitled")}</h3>
+                    {kind === "courses" && typeof row.course_code === "string" && (
+                      <small>
+                        {String(row.course_code)} · {String(row.credit_units)} units
+                      </small>
+                    )}
                     <p>{String(row.status ?? "draft")}</p>
                   </div>
                   <div className="admin-record-actions">

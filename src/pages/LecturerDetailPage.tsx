@@ -28,17 +28,26 @@ export default function LecturerDetailPage() {
   useEffect(() => {
     let active = true;
     async function load() {
-      if (!supabase || !id) return;
-      const { data, error: queryError } = await supabase
-        .from("lecturers")
-        .select("*")
-        .eq("id", id)
-        .eq("status", "published")
-        .maybeSingle();
-      if (!active) return;
-      if (queryError) setError("This lecturer profile could not be loaded.");
-      setLecturer((data as Lecturer | null) ?? null);
-      setLoading(false);
+      if (!supabase || !id) {
+        setError("This lecturer profile could not be loaded.");
+        setLoading(false);
+        return;
+      }
+      try {
+        const { data, error: queryError } = await supabase
+          .from("lecturers")
+          .select("*")
+          .eq("id", id)
+          .eq("status", "published")
+          .maybeSingle();
+        if (!active) return;
+        if (queryError) setError("This lecturer profile could not be loaded.");
+        setLecturer((data as Lecturer | null) ?? null);
+      } catch {
+        if (active) setError("This lecturer profile could not be loaded.");
+      } finally {
+        if (active) setLoading(false);
+      }
     }
     void load();
     return () => {

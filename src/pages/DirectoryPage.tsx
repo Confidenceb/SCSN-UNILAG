@@ -203,7 +203,7 @@ export default function DirectoryPage({ kind }: { kind: Kind }) {
       })
       .range(pageNumber * pageSize, pageNumber * pageSize + pageSize);
     if (query.trim()) request = request.ilike(page.search, `%${query.trim()}%`);
-    request.then(async ({ data, error: resultError }) => {
+    void Promise.resolve(request).then(async ({ data, error: resultError }) => {
       if (!active) return;
       if (resultError)
         setError(
@@ -230,8 +230,16 @@ export default function DirectoryPage({ kind }: { kind: Kind }) {
         setHasMore(result.length > pageSize);
         setRows(result.slice(0, pageSize));
       }
-      setLoading(false);
-    });
+    })
+      .catch(() => {
+        if (active)
+          setError(
+            "This directory is temporarily unavailable. Please try again later.",
+          );
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
     return () => {
       active = false;
     };

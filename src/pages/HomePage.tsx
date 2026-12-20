@@ -95,6 +95,29 @@ export default function HomePage() {
         </div>
         <div className="hero-orbit orbit-one" />
         <div className="hero-orbit orbit-two" />
+        <div className="hero-lab" aria-hidden="true">
+          <svg className="lab-illustration" viewBox="0 0 420 430" fill="none">
+            <path className="lab-glass" d="M129 54h54m-38 0v126L80 319a25 25 0 0 0 22 37h109a25 25 0 0 0 22-37l-65-139V54" />
+            <path className="lab-liquid" d="M105 282c20-8 38 5 58 0 16-4 29-5 42 0l20 37a22 22 0 0 1-20 33h-103a22 22 0 0 1-20-33l23-37Z" />
+            <path className="lab-glass" d="M104 277c28-13 60 14 89 0 13-6 25-7 35-2" />
+            <circle className="lab-bubble" cx="136" cy="310" r="5" />
+            <circle className="lab-bubble" cx="163" cy="328" r="3" />
+            <circle className="lab-bubble" cx="192" cy="302" r="4" />
+            <path className="lab-glass" d="M285 111h42m-31 0v98l-40 89a21 21 0 0 0 19 30h62a21 21 0 0 0 19-30l-40-89v-98" />
+            <path className="lab-liquid" d="M280 269c12-5 25 4 38 0 5-2 10-2 14 0l16 35a18 18 0 0 1-16 25h-57a18 18 0 0 1-16-25l21-35Z" />
+            <path className="lab-glass" d="M265 264c23-10 49 12 76 0" />
+            <path className="lab-glass lab-stand" d="M253 357h126m-107 0v18m88-18v18m-105 0h122" />
+            <path className="lab-bond" d="m67 118 32-18 31 18v36l-31 18-32-18v-36Z" />
+            <circle className="lab-atom" cx="67" cy="118" r="5" />
+            <circle className="lab-atom" cx="99" cy="100" r="5" />
+            <circle className="lab-atom" cx="130" cy="118" r="5" />
+            <circle className="lab-atom" cx="130" cy="154" r="5" />
+            <circle className="lab-atom" cx="99" cy="172" r="5" />
+            <circle className="lab-atom" cx="67" cy="154" r="5" />
+          </svg>
+          <div className="hero-equation hero-equation-one">2H₂ + O₂ <span>→</span> 2H₂O</div>
+          <div className="hero-equation hero-equation-two">C₆H₁₂O₆ <span>⇌</span> 2C₂H₅OH + 2CO₂</div>
+        </div>
         <div className="hero-content">
           <span className="hero-kicker">
             <span className="pulse-dot" /> DEPARTMENT OF CHEMISTRY · UNILAG
