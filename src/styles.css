@@ -811,6 +811,18 @@ button {
   line-height: 1.65;
   color: #718075;
 }
+.social-details {
+  display: grid;
+  gap: 5px;
+  margin-top: 11px;
+  color: #66776b;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.social-details strong {
+  text-transform: capitalize;
+  color: #3e5c49;
+}
 .card-arrow {
   position: absolute;
   right: 17px;

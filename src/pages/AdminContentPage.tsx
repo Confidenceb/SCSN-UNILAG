@@ -35,6 +35,26 @@ const configs: Record<string, ContentConfig> = {
       { name: "status", label: "Status", required: true },
     ],
   },
+  executives: {
+    label: "Executives",
+    table: "executives",
+    permission: "manage.executives",
+    heading: "SCSN executives",
+    fields: [
+      { name: "full_name", label: "Full name", required: true },
+      { name: "position", label: "Position / portfolio", required: true },
+      { name: "nickname", label: "Nickname" },
+      { name: "level_text", label: "Academic level" },
+      { name: "birthday", label: "Birthday" },
+      { name: "hobbies", label: "Hobbies", type: "textarea" },
+      { name: "instagram", label: "Instagram handle" },
+      { name: "tiktok", label: "TikTok handle" },
+      { name: "linkedin", label: "LinkedIn name / URL" },
+      { name: "x_handle", label: "X handle" },
+      { name: "biography", label: "Biography", type: "textarea" },
+      { name: "status", label: "Status", required: true },
+    ],
+  },
   staff: {
     label: "Non-teaching staff",
     table: "non_teaching_staff",
@@ -140,6 +160,39 @@ export default function AdminContentPage() {
     setMessage("");
     const payload = { ...draft };
 
+    if (kind === "executives") {
+      const hobbiesValue = payload.hobbies;
+      payload.hobbies = typeof hobbiesValue === "string"
+        ? hobbiesValue.split(",").map((item: string) => item.trim()).filter(Boolean)
+        : Array.isArray(hobbiesValue) ? hobbiesValue : [];
+
+      const currentSocials = typeof payload.socials === "object" && payload.socials !== null
+        ? payload.socials as Record<string, unknown>
+        : {};
+      payload.socials = {
+        ...currentSocials,
+        ...(typeof payload.instagram === "string" && payload.instagram ? { instagram: payload.instagram } : {}),
+        ...(typeof payload.tiktok === "string" && payload.tiktok ? { tiktok: payload.tiktok } : {}),
+        ...(typeof payload.linkedin === "string" && payload.linkedin ? { linkedin: payload.linkedin } : {}),
+        ...(typeof payload.x_handle === "string" && payload.x_handle ? { x: payload.x_handle } : {}),
+      };
+      delete payload.instagram;
+      delete payload.tiktok;
+      delete payload.linkedin;
+      delete payload.x_handle;
+
+      if (!payload.session_id) {
+        const { data: session } = await supabase
+          .from("executive_sessions")
+          .select("id")
+          .eq("status", "published")
+          .order("is_featured", { ascending: false })
+          .limit(1)
+          .maybeSingle();
+        if (session?.id) payload.session_id = session.id;
+      }
+    }
+
     if (selectedFile) {
       const folder = kind === "lecturers" ? "lecturers" : kind === "staff" ? "non-teaching-staff" : kind === "events" ? "events" : "gallery";
       const field = kind === "lecturers" || kind === "staff" ? "photo_path" : kind === "events" ? "cover_image_path" : "storage_path";
@@ -179,7 +232,19 @@ export default function AdminContentPage() {
 
   function edit(row: Record<string, unknown>) {
     setEditingId(String(row.id));
-    setDraft({ ...row });
+    const socials = typeof row.socials === "object" && row.socials !== null
+      ? row.socials as Record<string, unknown>
+      : {};
+    setDraft({
+      ...row,
+      ...(kind === "executives" ? {
+        hobbies: Array.isArray(row.hobbies) ? row.hobbies.join(", ") : "",
+        instagram: typeof socials.instagram === "string" ? socials.instagram : "",
+        tiktok: typeof socials.tiktok === "string" ? socials.tiktok : "",
+        linkedin: typeof socials.linkedin === "string" ? socials.linkedin : "",
+        x_handle: typeof socials.x === "string" ? socials.x : "",
+      } : {}),
+    });
     setMessage("");
   }
 

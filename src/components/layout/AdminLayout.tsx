@@ -80,6 +80,7 @@ export default function AdminLayout() {
         </Link>
         <Link className="admin-nav-link" to="/admin/content/lecturers">Lecturers</Link>
         <Link className="admin-nav-link" to="/admin/content/staff">Non-teaching staff</Link>
+        <Link className="admin-nav-link" to="/admin/content/executives">Executives</Link>
         <Link className="admin-nav-link" to="/admin/content/announcements">Announcements</Link>
         <Link className="admin-nav-link" to="/admin/content/events">Events</Link>
         <Link className="admin-nav-link" to="/admin/content/gallery">Gallery</Link>
