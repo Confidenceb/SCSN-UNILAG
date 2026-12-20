@@ -361,6 +361,7 @@ button {
   min-height: 184px;
   padding: 20px;
   background: #fff;
+  color: var(--ink);
   border: 1px solid #e9ebe5;
   position: relative;
   transition:
@@ -386,6 +387,7 @@ button {
 .shortcut-card h3 {
   font: 600 15px var(--serif);
   margin: 25px 0 5px;
+  color: var(--ink);
 }
 .shortcut-card p {
   font-size: 10px;

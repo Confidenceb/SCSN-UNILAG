@@ -38,6 +38,34 @@ const shortcuts = [
     to: "/events",
     number: "04",
   },
+  {
+    icon: UsersRound,
+    label: "Non-teaching staff",
+    note: "Meet department support staff",
+    to: "/staff",
+    number: "05",
+  },
+  {
+    icon: GraduationCap,
+    label: "Course representatives",
+    note: "Browse by level and course",
+    to: "/representatives",
+    number: "06",
+  },
+  {
+    icon: ArrowUpRight,
+    label: "Announcements",
+    note: "Notices and deadlines",
+    to: "/announcements",
+    number: "07",
+  },
+  {
+    icon: BookOpen,
+    label: "Gallery",
+    note: "Department activity archive",
+    to: "/gallery",
+    number: "08",
+  },
 ];
 
 export default function HomePage() {
@@ -115,100 +143,32 @@ export default function HomePage() {
       </section>
       <section
         className="information-section"
-        aria-labelledby="information-title"
+        aria-labelledby="wayfinding-title"
       >
         <div className="information-inner">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">THE DEPARTMENT, AT A GLANCE</span>
-              <h2 id="information-title">
-                Useful information, all in one place.
-              </h2>
+              <span className="eyebrow">EXPLORE CHEMISTRY · UNILAG</span>
+              <h2 id="wayfinding-title">Find your way around.</h2>
             </div>
             <p className="section-aside">
-              Browse people, academics and community updates. Official details
-              will be added from verified department sources.
+              Go straight to the people, learning resources and activities
+              you’re looking for.
             </p>
           </div>
-          <div className="information-grid">
-            <Link to="/lecturers">
-              <span>PEOPLE</span>
-              <strong>Lecturers</strong>
-              <small>Academic staff directory</small>
-              <ArrowUpRight size={16} />
-            </Link>
-            <Link to="/staff">
-              <span>PEOPLE</span>
-              <strong>Non-teaching staff</strong>
-              <small>Department support staff</small>
-              <ArrowUpRight size={16} />
-            </Link>
-            <Link to="/representatives">
-              <span>STUDENT COMMUNITY</span>
-              <strong>Course representatives</strong>
-              <small>Browse by level and course</small>
-              <ArrowUpRight size={16} />
-            </Link>
-            <Link to="/courses">
-              <span>ACADEMICS</span>
-              <strong>Courses</strong>
-              <small>Course directory</small>
-              <ArrowUpRight size={16} />
-            </Link>
-            <Link to="/materials">
-              <span>ACADEMICS</span>
-              <strong>Study resources</strong>
-              <small>Notes, slides and guides</small>
-              <ArrowUpRight size={16} />
-            </Link>
-            <Link to="/announcements">
-              <span>UPDATES</span>
-              <strong>Announcements</strong>
-              <small>Notices and deadlines</small>
-              <ArrowUpRight size={16} />
-            </Link>
-            <Link to="/events">
-              <span>COMMUNITY</span>
-              <strong>Events & activities</strong>
-              <small>Upcoming and past moments</small>
-              <ArrowUpRight size={16} />
-            </Link>
-            <Link to="/gallery">
-              <span>COMMUNITY</span>
-              <strong>Gallery</strong>
-              <small>Department activity archive</small>
-              <ArrowUpRight size={16} />
-            </Link>
+          <div className="shortcut-grid">
+            {shortcuts.map(({ icon: Icon, label, note, to, number }) => (
+              <Link className="shortcut-card" to={to} key={to}>
+                <div className="shortcut-top">
+                  <span>{number}</span>
+                  <Icon size={20} strokeWidth={1.6} />
+                </div>
+                <h3>{label}</h3>
+                <p>{note}</p>
+                <ArrowUpRight className="shortcut-arrow" size={18} />
+              </Link>
+            ))}
           </div>
-          <p className="verification-note">
-            <span className="verification-dot" /> Verified departmental history,
-            programmes and staff details will be published after review of the
-            official handbook.
-          </p>
-        </div>
-      </section>
-      <section className="shortcut-section">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">YOUR STARTING POINT</span>
-            <h2>Find your way around.</h2>
-          </div>
-          <p className="section-aside">
-            Everything you need to connect with the department, in one place.
-          </p>
-        </div>
-        <div className="shortcut-grid">
-          {shortcuts.map(({ icon: Icon, label, note, to, number }) => (
-            <Link className="shortcut-card" to={to} key={to}>
-              <div className="shortcut-top">
-                <span>{number}</span>
-                <Icon size={20} strokeWidth={1.6} />
-              </div>
-              <h3>{label}</h3>
-              <p>{note}</p>
-              <ArrowUpRight className="shortcut-arrow" size={18} />
-            </Link>
-          ))}
         </div>
       </section>
       <section className="session-banner">
