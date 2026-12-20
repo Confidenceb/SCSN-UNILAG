@@ -11,6 +11,7 @@ const AboutPage = lazy(() => import("./pages/AboutPage"));
 const EventsPage = lazy(() => import("./pages/EventsPage"));
 const AdminLoginPage = lazy(() => import("./pages/AdminLoginPage"));
 const AdminDashboardPage = lazy(() => import("./pages/AdminDashboardPage"));
+const AdminContentPage = lazy(() => import("./pages/AdminContentPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 export default function App() {
@@ -23,6 +24,7 @@ export default function App() {
             <Route path="/admin/login" element={<AdminLoginPage />} />
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<AdminDashboardPage />} />
+              <Route path="content/:kind" element={<AdminContentPage />} />
             </Route>
             <Route element={<SiteLayout />}>
               <Route index element={<HomePage />} />
