@@ -282,24 +282,24 @@ insert into public.admin_permissions (permission_key, label) values
 on conflict (permission_key) do nothing;
 -- Seed role permissions, never seed an actual administrator or bypass explicit account provisioning.
 do $$
-declare r_id uuid; p_id uuid; permission_key text; permission_row record;
+declare r_id uuid; p_id uuid; key_value text; permission_row record;
 begin
   select id into r_id from public.admin_roles where role_key = 'super_admin';
   for permission_row in select id from public.admin_permissions loop
     insert into public.role_permissions(role_id, permission_id) values (r_id, permission_row.id) on conflict do nothing;
   end loop;
   select id into r_id from public.admin_roles where role_key = 'executive_admin';
-  foreach permission_key in array array[
+  foreach key_value in array array[
     'admin.access','manage.executive_sessions','manage.executives','manage.course_reps','manage.events','manage.event_media','manage.announcements','manage.gallery_entries','manage.department_pages'
   ] loop
-    select id into p_id from public.admin_permissions where admin_permissions.permission_key = permission_key;
+    select id into p_id from public.admin_permissions where admin_permissions.permission_key = key_value;
     insert into public.role_permissions(role_id, permission_id) values (r_id, p_id) on conflict do nothing;
   end loop;
   select id into r_id from public.admin_roles where role_key = 'content_editor';
-  foreach permission_key in array array[
+  foreach key_value in array array[
     'admin.access','manage.academic_programs','manage.levels','manage.lecturers','manage.non_teaching_staff','manage.courses','manage.materials','manage.announcements','manage.gallery_entries','manage.department_pages'
   ] loop
-    select id into p_id from public.admin_permissions where admin_permissions.permission_key = permission_key;
+    select id into p_id from public.admin_permissions where admin_permissions.permission_key = key_value;
     insert into public.role_permissions(role_id, permission_id) values (r_id, p_id) on conflict do nothing;
   end loop;
 end $$;
