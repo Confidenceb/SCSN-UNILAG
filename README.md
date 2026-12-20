@@ -15,6 +15,16 @@ The official digital home for the Chemistry Department, University of Lagos, and
 
 ## Local development
 
+### Create a local administrator
+
+With Docker and `npx supabase start` running, execute:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/setup-local-admin.ps1
+```
+
+The script prompts for the department admin email and a temporary password. The password is hidden and is not written to `.env.local` or Git. It creates the local Supabase Auth account and assigns the `super_admin` role. Sign in at `/admin/login` after the script completes.
+
 1. Install Node.js LTS and npm.
 2. Install project dependencies with `npm install`.
 3. Copy `.env.example` to `.env.local` and set `VITE_SUPABASE_URL` plus `VITE_SUPABASE_ANON_KEY` from the Supabase project's API settings. These are the public client values; never use the service-role key in the browser.
