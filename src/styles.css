@@ -2377,7 +2377,10 @@ body {
   height: 42px;
 }
 .hero-content {
-  max-width: min(610px, 54vw);
+  max-width: min(760px, 70vw);
+}
+.hero-title-line {
+  white-space: nowrap;
 }
 .hero-lab {
   position: absolute;
@@ -2450,6 +2453,9 @@ body {
 @media (max-width: 900px) {
   .hero-content {
     max-width: 55vw;
+  }
+  .hero-title-line {
+    white-space: normal;
   }
   .hero-lab {
     width: 32vw;

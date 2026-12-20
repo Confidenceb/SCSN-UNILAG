@@ -123,9 +123,11 @@ export default function HomePage() {
             <span className="pulse-dot" /> DEPARTMENT OF CHEMISTRY · UNILAG
           </span>
           <h1>
-            Curiosity is where
+            <span className="hero-title-line">Curiosity is where</span>
             <br />
-            chemistry <em>begins.</em>
+            <span className="hero-title-line">
+              chemistry <em>begins.</em>
+            </span>
           </h1>
           <p>
             A shared home for the people, ideas and discoveries shaping our
