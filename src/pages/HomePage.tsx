@@ -143,6 +143,80 @@ export default function HomePage() {
       </section>
       <section
         className="information-section"
+        aria-labelledby="information-title"
+      >
+        <div className="information-inner">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">THE DEPARTMENT, AT A GLANCE</span>
+              <h2 id="information-title">
+                Useful information, all in one place.
+              </h2>
+            </div>
+            <p className="section-aside">
+              Browse people, academics and community updates. Official details
+              will be added from verified department sources.
+            </p>
+          </div>
+          <div className="information-grid">
+            <Link to="/lecturers">
+              <span>PEOPLE</span>
+              <strong>Lecturers</strong>
+              <small>Academic staff directory</small>
+              <ArrowUpRight size={16} />
+            </Link>
+            <Link to="/staff">
+              <span>PEOPLE</span>
+              <strong>Non-teaching staff</strong>
+              <small>Department support staff</small>
+              <ArrowUpRight size={16} />
+            </Link>
+            <Link to="/representatives">
+              <span>STUDENT COMMUNITY</span>
+              <strong>Course representatives</strong>
+              <small>Browse by level and course</small>
+              <ArrowUpRight size={16} />
+            </Link>
+            <Link to="/courses">
+              <span>ACADEMICS</span>
+              <strong>Courses</strong>
+              <small>Course directory</small>
+              <ArrowUpRight size={16} />
+            </Link>
+            <Link to="/materials">
+              <span>ACADEMICS</span>
+              <strong>Study resources</strong>
+              <small>Notes, slides and guides</small>
+              <ArrowUpRight size={16} />
+            </Link>
+            <Link to="/announcements">
+              <span>UPDATES</span>
+              <strong>Announcements</strong>
+              <small>Notices and deadlines</small>
+              <ArrowUpRight size={16} />
+            </Link>
+            <Link to="/events">
+              <span>COMMUNITY</span>
+              <strong>Events &amp; activities</strong>
+              <small>Upcoming and past moments</small>
+              <ArrowUpRight size={16} />
+            </Link>
+            <Link to="/gallery">
+              <span>COMMUNITY</span>
+              <strong>Gallery</strong>
+              <small>Department activity archive</small>
+              <ArrowUpRight size={16} />
+            </Link>
+          </div>
+          <p className="verification-note">
+            <span className="verification-dot" /> Verified departmental history,
+            programmes and staff details will be published after review of the
+            official handbook.
+          </p>
+        </div>
+      </section>
+      <section
+        className="wayfinding-section"
         aria-labelledby="wayfinding-title"
       >
         <div className="information-inner">

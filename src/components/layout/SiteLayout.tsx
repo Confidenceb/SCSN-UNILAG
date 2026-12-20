@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
@@ -14,20 +14,55 @@ const links = [
 
 export default function SiteLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      if (
+        event.target instanceof Node &&
+        !headerRef.current?.contains(event.target)
+      ) {
+        setMenuOpen(false);
+      }
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuToggleRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("pointerdown", closeOnOutsidePointer);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsidePointer);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [menuOpen]);
+
   return (
     <>
       <div className="topline">
         <span>UNIVERSITY OF LAGOS</span>
         <span>CHEMISTRY DEPARTMENT · SCSN UNILAG</span>
       </div>
-      <header className="site-header">
-        <Link className="brand" to="/" aria-label="Chemistry UNILAG home">
+      <header className="site-header" ref={headerRef}>
+        <Link
+          className="brand"
+          to="/"
+          aria-label="Chemistry UNILAG home"
+          onClick={() => setMenuOpen(false)}
+        >
           <span className="brand-copy">
             <strong>CHEMISTRY</strong>
             <small>UNIVERSITY OF LAGOS</small>
           </span>
         </Link>
         <button
+          ref={menuToggleRef}
           className="menu-toggle"
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={menuOpen}
